@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>الضاهر | EL DAHER</title>
+<style>
+:root{
+ --bg:#f4f6fa;--surface:#fff;--surface2:#f8fafc;--ink:#172033;--muted:#7b8496;
+ --line:#e8ecf2;--navy:#111c2e;--navy2:#1d2c45;--gold:#d9ad57;--green:#169b70;
+ --red:#d85c66;--blue:#5279d8;--shadow:0 12px 34px rgba(23,32,51,.07);
+ --radius:22px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1120px;margin:auto;padding:0 18px 105px}
+.top{background:linear-gradient(135deg,#101827,#223652);color:white;padding:24px 20px 26px;border-radius:0 0 30px 30px;margin:0 -18px 20px;box-shadow:0 15px 35px #10182722}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#f0cb7b,#b98534);display:grid;place-items:center;color:#172033;font-size:22px;font-weight:900;box-shadow:inset 0 1px #fff8}
+.brand h1{font-size:20px;letter-spacing:.2px;margin:0;font-weight:800}
+.brand small{display:block;color:#bdc8d7;font-size:11px;margin-top:4px;letter-spacing:1.7px}
+.status{font-size:11px;color:#c9d5e4;background:#ffffff12;border:1px solid #ffffff20;border-radius:30px;padding:8px 11px;white-space:nowrap}
+.welcome{margin-top:25px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.welcome p{margin:0 0 6px;color:#b9c5d5;font-size:13px}
+.welcome h2{margin:0;font-size:24px;font-weight:750}
+.today{font-size:12px;color:#d2dbea;text-align:left;line-height:1.8}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 12px}
+.section-head h3{font-size:16px;margin:0;font-weight:750}
+.section-head span{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:15px 13px;box-shadow:0 5px 18px #1c29400a;min-width:0}
+.stat .label{color:var(--muted);font-size:11px;display:flex;align-items:center;gap:6px}
+.stat .value{font-size:clamp(16px,4vw,22px);font-weight:800;margin-top:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
+.stat .hint{font-size:10px;color:var(--muted);margin-top:5px}
+.stat.sales .value{color:var(--green)}.stat.expenses .value{color:var(--red)}.stat.net .value{color:var(--navy)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.action{border:0;border-radius:18px;padding:16px;color:white;display:flex;align-items:center;gap:11px;text-align:right;box-shadow:var(--shadow);min-height:72px}
+.action .ico{width:38px;height:38px;border-radius:13px;background:#ffffff20;display:grid;place-items:center;font-size:20px}
+.action b{display:block;font-size:14px}.action small{display:block;font-size:11px;opacity:.8;margin-top:4px}
+.action.sale{background:linear-gradient(135deg,#168d69,#20ad7c)}.action.exp{background:linear-gradient(135deg,#c64e5c,#e2757c)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 24px #17203308;overflow:hidden}
+.panel-head{padding:17px 17px 12px;display:flex;align-items:center;justify-content:space-between}
+.panel-head h3{margin:0;font-size:15px}.panel-head button{border:0;background:none;color:var(--blue);font-size:12px}
+.rowitem{display:flex;align-items:center;gap:12px;padding:13px 17px;border-top:1px solid var(--line)}
+.avatar{width:39px;height:39px;border-radius:14px;background:#eef2f8;color:#44536c;display:grid;place-items:center;font-weight:800}
+.rowmain{flex:1;min-width:0}.rowmain b{font-size:13px;display:block}.rowmain small{font-size:11px;color:var(--muted);display:block;margin-top:4px}
+.amount{font-weight:800;font-size:13px;direction:ltr;white-space:nowrap}\n.delete-op{border:0;background:#fff0f1;color:#bd4651;border-radius:10px;padding:8px 10px;font-size:11px;font-weight:800;white-space:nowrap}\nbody.dark .delete-op{background:#472831;color:#ffb7bd}.amount.plus{color:var(--green)}.amount.minus{color:var(--red)}
+.empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:13px}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.tabwrap{width:min(600px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.tab{border:0;background:transparent;color:#8b94a5;border-radius:14px;padding:8px 3px;font-size:10px;display:grid;justify-items:center;gap:4px}
+.tab .ti{font-size:19px;line-height:1.1}.tab.active{background:#eef2f8;color:#172b49;font-weight:800}
+.page{display:none}.page.active{display:block}
+.toolbar{display:flex;align-items:center;gap:9px;margin-bottom:13px}
+.toolbar input,.toolbar select{min-width:0;flex:1}
+.field{width:100%;border:1px solid #e1e6ee;background:#fbfcfe;border-radius:13px;padding:13px 14px;color:var(--ink);outline:none}
+.field:focus{border-color:#829bd6;box-shadow:0 0 0 3px #5279d81a}
+label{display:block;font-size:12px;color:#626d80;margin:13px 0 7px}
+.primary,.secondary,.danger{border:0;border-radius:13px;padding:13px 16px;font-weight:750}
+.primary{background:var(--navy);color:white}.secondary{background:#edf1f7;color:#263650}.danger{background:#fff0f1;color:#bd4651}
+.full{width:100%;margin-top:18px}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:3px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:white;color:var(--muted);border-radius:30px;padding:8px 13px;font-size:11px;white-space:nowrap}
+.chip.active{background:var(--navy);border-color:var(--navy);color:white}
+.daycard{padding:16px;border-bottom:1px solid var(--line)}
+.daytop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.daytop b{font-size:14px}.daytop strong{font-size:15px;color:var(--green);direction:ltr}
+.daymeta{display:flex;gap:14px;color:var(--muted);font-size:11px;margin-top:9px;flex-wrap:wrap}
+.daymeta em{font-style:normal;color:var(--red)}
+.workerline{display:flex;justify-content:space-between;font-size:11px;color:#697488;margin-top:10px}
+.modalback{position:fixed;inset:0;background:#0c1424a6;z-index:10;display:none;align-items:end;justify-content:center;padding:14px}
+.modalback.show{display:flex}
+.modal{background:white;width:min(520px,100%);border-radius:25px;padding:20px;max-height:90vh;overflow:auto;box-shadow:0 25px 80px #0003;animation:up .18s ease}
+@keyframes up{from{transform:translateY(20px);opacity:.7}to{transform:none;opacity:1}}
+.modalhead{display:flex;align-items:center;justify-content:space-between}.modalhead h3{margin:0;font-size:18px}
+.close{border:0;background:#f0f2f6;border-radius:50%;width:34px;height:34px;font-size:18px;color:#5c6677}
+.note{font-size:11px;line-height:1.8;color:var(--muted);background:#f7f9fc;border-radius:12px;padding:11px;margin-top:13px}
+.summarybox{background:#f6f8fb;border-radius:16px;padding:14px;margin-top:12px}
+.summaryline{display:flex;justify-content:space-between;font-size:12px;margin:8px 0;color:#657085}.summaryline b{color:var(--ink)}
+.settingsgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.setting{padding:15px;border:1px solid var(--line);border-radius:17px;background:white;text-align:right}
+.setting b{display:block;font-size:13px;margin-bottom:5px}.setting small{color:var(--muted);font-size:10px;line-height:1.6}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#17243a;color:white;padding:11px 17px;border-radius:30px;font-size:12px;z-index:20;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap}
+.toast.show{opacity:1}
+@media(min-width:760px){.app{padding-top:0}.top{padding:28px 28px 32px;border-radius:0 0 34px 34px;margin-bottom:26px}.stats{gap:15px}.stat{padding:20px}.contentgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.section-head{margin-top:28px}.modalback{align-items:center}}
+@media(max-width:390px){.app{padding-left:13px;padding-right:13px}.top{margin-left:-13px;margin-right:-13px}.stats{gap:7px}.stat{padding:12px 9px}.stat .label{font-size:10px}.action{padding:13px 10px}.action b{font-size:12px}}
+
+/* Dark mode */
+body.dark{--bg:#0b1220;--surface:#141e2e;--surface2:#1a2638;--ink:#e8edf5;--muted:#a0acc0;--line:#29364a;--navy:#d8b36b;--navy2:#25344a;--shadow:0 12px 34px rgba(0,0,0,.24);color:var(--ink);background:var(--bg)}
+body.dark .stat,body.dark .panel,body.dark .setting,body.dark .modal{background:var(--surface);border-color:var(--line);color:var(--ink)}
+body.dark .tabs{background:#111b2bed;border-color:var(--line)}
+body.dark .tab{color:#9aa8bc}body.dark .tab.active{background:#26364d;color:#f2d69c}
+body.dark .field{background:#101a29;border-color:#35445a;color:var(--ink)}
+body.dark .field::placeholder{color:#8290a5}
+body.dark label{color:#b4bfd0}
+body.dark .secondary{background:#29384d;color:#e7edf6}
+body.dark .danger{background:#472831;color:#ffb7bd}
+body.dark .chip{background:#182438;border-color:var(--line);color:#aab6c8}
+body.dark .chip.active{background:#d8b36b;border-color:#d8b36b;color:#182033}
+body.dark .avatar{background:#29384d;color:#e5edf8}
+body.dark .note{background:#1b293d;color:#b4c0d2}
+body.dark .summarybox{background:#1b293d}
+body.dark .summaryline{color:#b4c0d2}body.dark .summaryline b{color:var(--ink)}
+body.dark .close{background:#29384d;color:#e5edf8}
+body.dark .daycard,body.dark .rowitem{border-color:var(--line)}
+body.dark .stat.net .value{color:#e8edf5}
+body.dark .purchase-preview{background:#182438}
+body.dark .modalback{background:#020611c9}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="topline">
+  <div class="brand"><div class="logo">ض</div><div><h1>الضاهر</h1><small>EL DAHER · DAILY ACCOUNTS</small></div></div>
+  <div class="status">● يعمل على هذا الجهاز</div>
+ </div>
+ <div class="welcome"><div><p>أهلاً بيك 👋</p><h2>إدارة حسابات المحل</h2></div><div class="today" id="topDate"></div></div>
+</header>
+
+<main>
+<section class="page active" id="homePage">
+ <div class="section-head"><h3>ملخص النهارده</h3><span id="todayLabel"></span></div>
+ <div class="stats">
+  <div class="stat sales"><div class="label">↗ إجمالي المبيعات</div><div class="value" id="todaySales">0 ج.م</div><div class="hint">كل مبالغ البيع المسجلة</div></div>
+  <div class="stat expenses"><div class="label">↘ المصروفات</div><div class="value" id="todayExpenses">0 ج.م</div><div class="hint">مصروفات اليوم</div></div>
+  <div class="stat net"><div class="label">◈ صافي اليوم</div><div class="value" id="todayNet">0 ج.م</div><div class="hint">المبيعات ناقص المصروفات</div></div>
+ </div>
+ <div class="section-head"><h3>تسجيل عملية</h3><span>بخطوة واحدة</span></div>
+ <div class="actions">
+  <button class="action sale" onclick="openModal('saleModal')"><span class="ico">＋</span><span><b>تسجيل بيع</b><small>إضافة مبلغ بيع جديد</small></span></button>
+  <button class="action exp" onclick="openModal('expenseModal')"><span class="ico">－</span><span><b>تسجيل مصروف</b><small>إضافة مصروف للمحل</small></span></button>
+ </div>
+ <div class="contentgrid">
+  <div>
+   <div class="section-head"><h3>آخر العمليات</h3><span>الأحدث أولاً</span></div>
+   <div class="panel" id="recentList"></div>
+  </div>
+  <div>
+   <div class="section-head"><h3>حساب النهارده</h3><span>ملخص سريع</span></div>
+   <div class="panel" style="padding:15px 17px">
+    <div class="summaryline"><span>عدد عمليات البيع</span><b id="saleCount">0</b></div>
+    <div class="summaryline"><span>عدد المصروفات</span><b id="expenseCount">0</b></div>
+    <div class="summaryline"><span>عدد العمال المسجلين</span><b id="workerCount">0</b></div>
+    <div class="summarybox"><div class="summaryline"><span>الصافي بعد المصروفات</span><b id="netSmall">0 ج.م</b></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="historyPage">
+ <div class="section-head"><h3>سجل الأيام</h3><span>المبيعات مجمعة حسب اليوم</span></div>
+ <div class="toolbar"><input class="field" type="month" id="monthFilter"></div>
+ <div class="panel" id="daysList"></div>
+</section>
+
+<section class="page" id="workersPage">
+ <div class="section-head"><h3>حساب العمال</h3><span>حسب الفترة المختارة</span></div>
+ <div class="toolbar"><input class="field" type="date" id="workerDate"></div>
+ <div class="panel" id="workersList"></div>
+ <div class="note">المعروض هنا هو إجمالي المبالغ اللي سجلها كل عامل فقط، من غير أسماء أو تفاصيل المنتجات.</div>
+</section>
+
+<section class="page" id="purchasesPage">
+ <div class="section-head"><h3>مشتريات المحل</h3><span>سجل البضاعة اللي جبتها</span></div>
+ <div class="panel" style="padding:17px;margin-bottom:13px">
+  <b style="font-size:14px">إضافة مشتريات بصورة</b>
+  <p style="font-size:12px;color:var(--muted);line-height:1.8">اختار صورة محفوظة بالفعل على موبايلك من المعرض أو مدير الملفات، ثم اضغط قراءة الصورة لاستخراج الكلام الظاهر ومراجعته قبل الحفظ.</p>
+  <label>صورة المشتريات من الموبايل</label>
+  <input id="purchaseImage" type="file" accept="image/*" hidden>
+  <button class="secondary full" type="button" onclick="document.getElementById('purchaseImage').click()">🖼️ اختيار صورة من المعرض أو الملفات</button>
+  <img id="purchasePreview" alt="معاينة صورة المشتريات" style="display:none;width:100%;max-height:240px;object-fit:contain;border-radius:14px;margin-top:12px;background:#f4f6fa">
+  <button class="secondary full" type="button" id="readImageBtn" onclick="readPurchaseImage()">✦ قراءة الصورة واستخراج النص</button>
+  <div id="ocrStatus" class="note">قراءة النص من الصورة تحتاج إنترنت لتحميل محرك القراءة. راجع النتيجة بنفسك قبل الحفظ.</div>
+  <label>الأصناف والكميات والأسعار (راجع وعدّل النص)</label><textarea class="field" id="purchaseItems" rows="5" placeholder="مثال:
+سكر — 5 كيلو — 180 جنيه
+زيت — 2 زجاجة — 140 جنيه" style="resize:vertical"></textarea>
+  <label>إجمالي المشتريات بالجنيه</label><input class="field" id="purchaseAmount" type="number" min="0" step="0.01" placeholder="اكتب الإجمالي">
+  <label>تاريخ الشراء</label><input class="field" id="purchaseDate" type="date">
+  <label>اسم المورد (اختياري)</label><input class="field" id="purchaseSupplier" placeholder="اسم المورد">
+  <button class="primary full" type="button" onclick="savePurchase()">حفظ المشتريات</button>
+ </div>
+ <div class="section-head"><h3>سجل المشتريات</h3><span>أحدث المشتريات أولاً</span></div><div class="panel" id="purchasesList"></div>
+ <div class="note">تنبيه: قراءة الصورة هنا تستخرج النص الظاهر باستخدام تقنية OCR، وليست ذكاءً اصطناعياً يفهم الأصناف أو يضمن الأسعار. خدمة فهم الصور بالذكاء الاصطناعي تحتاج ربطاً بخادم آمن ومفتاح API، لذلك لا يتم اختلاق قراءة غير متاحة.</div>
+</section>
+<section class="page" id="settingsPage">
+ <div class="section-head"><h3>الإعدادات والنسخ الاحتياطي</h3><span>بياناتك على جهازك</span></div>
+ <div class="panel" style="padding:17px;margin-bottom:13px">
+  <b style="font-size:14px">مظهر البرنامج</b>
+  <p style="font-size:12px;color:var(--muted);line-height:1.8">اختار المظهر اللي يريح عينك، والاختيار هيفضل محفوظ حتى بعد ما تقفل البرنامج.</p>
+  <button class="secondary full" id="themeToggle" type="button" onclick="toggleTheme()">🌙 تفعيل الوضع الداكن</button>
+ </div>
+ <div class="panel" style="padding:17px;margin-bottom:13px">
+  <b style="font-size:14px">إدارة البيانات</b>
+  <p style="font-size:12px;color:var(--muted);line-height:1.8">تقدر تحفظ نسخة احتياطية من حساباتك أو تسترجع نسخة قديمة على نفس الجهاز أو جهاز تاني.</p>
+  <div class="settingsgrid">
+   <button class="setting" onclick="exportBackup()"><b>⬇ تصدير نسخة</b><small>حفظ كل العمليات في ملف JSON</small></button>
+   <button class="setting" onclick="document.getElementById('importFile').click()"><b>⬆ استيراد نسخة</b><small>استرجاع بيانات محفوظة مسبقاً</small></button>
+  </div>
+  <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importBackup(event)">
+ </div>
+ <div class="panel" style="padding:17px;margin-bottom:13px">
+  <b style="font-size:14px">إدارة السجل</b>
+  <p style="font-size:12px;color:var(--muted);line-height:1.8">تقدر تمسح كل البيانات من هذا الجهاز. الإجراء ده لا يمكن التراجع عنه إلا لو عندك نسخة احتياطية.</p>
+  <button class="danger" onclick="clearAll()">مسح كل البيانات</button>
+ </div>
+ <div class="note"><b>مهم بخصوص المزامنة:</b> النسخة الحالية تحفظ البيانات على نفس الموبايل وتعمل بدون إنترنت بعد فتحها. نقل البيانات تلقائياً بين موبايلات العمال يحتاج ربط آمن بقاعدة بيانات سحابية وحسابات لكل مستخدم؛ ده مش متفعل في الملف الحالي، ومش هادّعي إن الأجهزة متزامنة وهي مش كده.</div>
+ <div class="note">الاسم: <b>الضاهر | EL DAHER</b><br>واجهة مناسبة للموبايل بخط النظام القريب من خط iPhone (SF Pro عند توفره).</div>
+</section>
+</main>
+</div>
+
+<nav class="tabs">
+ <div class="tabwrap">
+  <button class="tab active" data-page="homePage" onclick="showPage('homePage',this)"><span class="ti">⌂</span>الرئيسية</button>
+  <button class="tab" data-page="historyPage" onclick="showPage('historyPage',this)"><span class="ti">▤</span>سجل الأيام</button>
+  <button class="tab" data-page="workersPage" onclick="showPage('workersPage',this)"><span class="ti">♙</span>العمال</button>
+  <button class="tab" data-page="purchasesPage" onclick="showPage('purchasesPage',this)"><span class="ti">🧺</span>المشتريات</button>
+  <button class="tab" data-page="settingsPage" onclick="showPage('settingsPage',this)"><span class="ti">⚙</span>الإعدادات</button>
+ </div>
+</nav>
+
+<div class="modalback" id="saleModal" onclick="backdropClose(event,'saleModal')">
+ <div class="modal">
+  <div class="modalhead"><h3>تسجيل عملية بيع</h3><button class="close" onclick="closeModal('saleModal')">×</button></div>
+  <form id="saleForm">
+   <label>اسم العامل</label><input class="field" id="saleWorker" list="workerOptions" placeholder="اكتب اسم العامل" required maxlength="40">
+   <datalist id="workerOptions"></datalist>
+   <label>مبلغ البيع بالجنيه</label><input class="field" id="saleAmount" type="number" min="0.01" step="0.01" placeholder="مثال: 1250" required>
+   <label>تاريخ العملية</label><input class="field" id="saleDate" type="date" required>
+   <label>ملاحظة اختيارية</label><input class="field" id="saleNote" maxlength="100" placeholder="مثلاً: وردية الصباح">
+   <div class="note">هيتسجل إجمالي مبلغ البيع واسم العامل فقط، من غير تفاصيل المنتجات.</div>
+   <button class="primary full" type="submit">حفظ عملية البيع</button>
+  </form>
+ </div>
+</div>
+
+<div class="modalback" id="expenseModal" onclick="backdropClose(event,'expenseModal')">
+ <div class="modal">
+  <div class="modalhead"><h3>تسجيل مصروف</h3><button class="close" onclick="closeModal('expenseModal')">×</button></div>
+  <form id="expenseForm">
+   <label>بيان المصروف</label><input class="field" id="expenseTitle" placeholder="مثلاً: مشتريات للمحل / كهرباء" maxlength="60" required>
+   <label>المبلغ بالجنيه</label><input class="field" id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="مثال: 300" required>
+   <label>تاريخ المصروف</label><input class="field" id="expenseDate" type="date" required>
+   <label>اسم اللي سجّل المصروف (اختياري)</label><input class="field" id="expenseWorker" maxlength="40" placeholder="اسم العامل">
+   <button class="primary full" type="submit">حفظ المصروف</button>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+
+function applyTheme(){
+ const dark=localStorage.getItem('el_daher_theme')==='dark';
+ document.body.classList.toggle('dark',dark);
+ const btn=document.getElementById('themeToggle');
+ if(btn)btn.textContent=dark?'☀️ تفعيل الوضع الفاتح':'🌙 تفعيل الوضع الداكن';
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#0b1220':'#101827';
+}
+function toggleTheme(){const dark=!document.body.classList.contains('dark');localStorage.setItem('el_daher_theme',dark?'dark':'light');applyTheme();toast(dark?'تم تفعيل الوضع الداكن':'تم تفعيل الوضع الفاتح')}
+
+const KEY='el_daher_accounts_v1';
+let data=loadData();
+function loadData(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{"sales":[],"expenses":[],"purchases":[]}');if(!Array.isArray(x.sales)||!Array.isArray(x.expenses))throw 0;if(!Array.isArray(x.purchases))x.purchases=[];return x}catch(e){return {sales:[],expenses:[],purchases:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function money(n){return Number(n||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م'}
+function dateText(s){if(!s)return '';return new Date(s+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');render()}
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
+function byDate(arr,d){return arr.filter(x=>x.date===d)}
+function sum(arr){return arr.reduce((a,x)=>a+Number(x.amount),0)}
+function render(){
+ const t=today(), ss=byDate(data.sales,t), ee=byDate(data.expenses,t), s=sum(ss),e=sum(ee);
+ document.getElementById('topDate').textContent=dateText(t);
+ document.getElementById('todayLabel').textContent=dateText(t);
+ document.getElementById('todaySales').textContent=money(s);
+ document.getElementById('todayExpenses').textContent=money(e);
+ document.getElementById('todayNet').textContent=money(s-e);
+ document.getElementById('saleCount').textContent=ss.length;
+ document.getElementById('expenseCount').textContent=ee.length;
+ document.getElementById('workerCount').textContent=new Set(ss.map(x=>x.worker.trim()).filter(Boolean)).size;
+ document.getElementById('netSmall').textContent=money(s-e);
+ const recent=[...data.sales.map(x=>({...x,type:'sale'})),...data.expenses.map(x=>({...x,type:'expense'}))].sort((a,b)=>b.created-a.created).slice(0,6);
+ document.getElementById('recentList').innerHTML=recent.length?recent.map(x=>`<div class="rowitem"><div class="avatar">${x.type==='sale'?'↗':'↘'}</div><div class="rowmain"><b>${x.type==='sale'?'بيع · '+esc(x.worker):'مصروف · '+esc(x.title)}</b><small>${dateText(x.date)}${x.note?' · '+esc(x.note):''}</small></div><div class="amount ${x.type==='sale'?'plus':'minus'}">${x.type==='sale'?'+':'−'} ${money(x.amount)}</div><button class="delete-op" onclick="deleteOperation('${x.type}','${esc(x.id)}')">حذف</button></div>`).join(''):'<div class="empty">لسه مفيش عمليات متسجلة</div>';
+ renderDays();renderWorkers();renderPurchases();updateWorkers();
+}
+function renderDays(){
+ const month=document.getElementById('monthFilter').value||today().slice(0,7);
+ const dates=[...new Set([...data.sales,...data.expenses].map(x=>x.date).filter(d=>d.startsWith(month)))].sort().reverse();
+ document.getElementById('daysList').innerHTML=dates.length?dates.map(d=>{
+  const ss=byDate(data.sales,d),ee=byDate(data.expenses,d),s=sum(ss),e=sum(ee),workers=[...new Set(ss.map(x=>x.worker.trim()).filter(Boolean))];
+  const workerText=workers.length?workers.map(w=>`${esc(w)}: ${money(sum(ss.filter(x=>x.worker.trim()===w)))}`).join('　·　'):'لا يوجد بيع';
+  return `<div class="daycard"><div class="daytop"><b>${dateText(d)}</b><strong>${money(s)}</strong></div><div class="daymeta"><span>بعت بـ ${money(s)}</span><em>مصروفات ${money(e)}</em><span>الصافي ${money(s-e)}</span></div><div class="workerline"><span>${workerText}</span><span>${ss.length} عملية</span></div></div>`
+ }).join(''):'<div class="empty">مفيش عمليات في الشهر ده</div>';
+}
+function renderWorkers(){
+ const d=document.getElementById('workerDate').value||today(),ss=byDate(data.sales,d);
+ const names=[...new Set(ss.map(x=>x.worker.trim()).filter(Boolean))].sort();
+ document.getElementById('workersList').innerHTML=names.length?names.map((w,i)=>`<div class="rowitem"><div class="avatar">${esc(w).slice(0,1)}</div><div class="rowmain"><b>${esc(w)}</b><small>${ss.filter(x=>x.worker.trim()===w).length} عمليات بيع · ${dateText(d)}</small></div><div class="amount plus">${money(sum(ss.filter(x=>x.worker.trim()===w)))}</div></div>`).join(''):'<div class="empty">مفيش مبيعات مسجلة في التاريخ ده</div>';
+}
+function renderPurchases(){
+ const list=document.getElementById('purchasesList');if(!list)return;
+ const arr=[...(data.purchases||[])].sort((a,b)=>b.created-a.created);
+ list.innerHTML=arr.length?arr.map(x=>`<div class="rowitem"><div class="avatar">🧺</div><div class="rowmain"><b>${esc(x.supplier||'مشتريات محل')}</b><small>${dateText(x.date)} · ${esc(x.items||'')}</small></div><div class="amount minus">${money(x.amount)}</div><button class="delete-op" onclick="deleteOperation('purchase','${esc(x.id)}')">حذف</button></div>`).join(''):'<div class="empty">لسه مفيش مشتريات متسجلة</div>';
+}
+let purchaseImageData='';
+document.getElementById('purchaseImage').addEventListener('change',e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('اختار صورة صحيحة');return}
+ const reader=new FileReader();reader.onload=()=>{purchaseImageData=reader.result;const img=document.getElementById('purchasePreview');img.src=purchaseImageData;img.style.display='block';document.getElementById('ocrStatus').textContent='الصورة جاهزة. اضغط قراءة الصورة لاستخراج النص الظاهر.'};reader.readAsDataURL(f);
+});
+async function readPurchaseImage(){
+ const f=document.getElementById('purchaseImage').files[0];if(!f){toast('اختار صورة الأول');return}
+ const status=document.getElementById('ocrStatus'),btn=document.getElementById('readImageBtn');btn.disabled=true;btn.textContent='جاري قراءة الصورة...';status.textContent='جاري تحميل محرك قراءة النصوص. قد يستغرق ذلك بعض الوقت.';
+ try{
+  if(!window.Tesseract){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('تعذر تحميل محرك القراءة'));document.head.appendChild(sc)})}
+  const result=await Tesseract.recognize(purchaseImageData||f,'ara+eng',{logger:m=>{if(m.status==='recognizing text')status.textContent='جاري قراءة الصورة: '+Math.round((m.progress||0)*100)+'%'}});
+  const textOut=(result.data.text||'').trim();document.getElementById('purchaseItems').value=textOut;status.textContent=textOut?'تم استخراج النص. راجعه وعدّله لأن القراءة قد تخطئ في الأسماء والأرقام.':'لم يظهر نص واضح في الصورة؛ جرّب صورة أوضح.';if(!textOut)toast('الصورة مفيهاش نص واضح');
+ }catch(err){status.textContent='تعذرت قراءة الصورة: '+err.message+' — تأكد من الإنترنت وجرّب مرة أخرى.'}
+ finally{btn.disabled=false;btn.textContent='✦ قراءة الصورة واستخراج النص'}
+}
+function savePurchase(){
+ const items=document.getElementById('purchaseItems').value.trim(),amount=Number(document.getElementById('purchaseAmount').value),date=document.getElementById('purchaseDate').value;
+ if(!items){toast('اكتب أو استخرج الأصناف الأول');return}if(!Number.isFinite(amount)||amount<0||!date){toast('راجع إجمالي المشتريات والتاريخ');return}
+ if(!Array.isArray(data.purchases))data.purchases=[];data.purchases.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),items,amount,date,supplier:document.getElementById('purchaseSupplier').value.trim(),created:Date.now()});
+ save();document.getElementById('purchaseItems').value='';document.getElementById('purchaseAmount').value='';document.getElementById('purchaseSupplier').value='';document.getElementById('purchaseImage').value='';document.getElementById('purchasePreview').style.display='none';purchaseImageData='';toast('تم حفظ المشتريات');
+}
+function deleteOperation(type,id){
+ const names={sale:'عملية البيع',expense:'المصروف',purchase:'المشتريات'};
+ const key=type==='sale'?'sales':type==='expense'?'expenses':'purchases';
+ const item=(data[key]||[]).find(x=>String(x.id)===String(id));
+ if(!item){toast('العملية مش موجودة');return}
+ if(!confirm(`متأكد إنك عايز تحذف ${names[type]} دي؟ الحذف هيأثر على الإجماليات.`))return;
+ data[key]=data[key].filter(x=>String(x.id)!==String(id));
+ save();toast('تم حذف العملية وتحديث الحسابات');
+}
+function updateWorkers(){const names=[...new Set(data.sales.map(x=>x.worker.trim()).filter(Boolean))].sort();document.getElementById('workerOptions').innerHTML=names.map(n=>`<option value="${esc(n)}"></option>`).join('')}
+document.getElementById('saleForm').addEventListener('submit',e=>{
+ e.preventDefault();const worker=document.getElementById('saleWorker').value.trim(),amount=Number(document.getElementById('saleAmount').value),date=document.getElementById('saleDate').value;
+ if(!worker||!Number.isFinite(amount)||amount<=0||!date)return;
+ data.sales.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),worker,amount,date,note:document.getElementById('saleNote').value.trim(),created:Date.now()});
+ save();e.target.reset();document.getElementById('saleDate').value=today();closeModal('saleModal');toast('تم حفظ عملية البيع بنجاح');
+});
+document.getElementById('expenseForm').addEventListener('submit',e=>{
+ e.preventDefault();const title=document.getElementById('expenseTitle').value.trim(),amount=Number(document.getElementById('expenseAmount').value),date=document.getElementById('expenseDate').value;
+ if(!title||!Number.isFinite(amount)||amount<=0||!date)return;
+ data.expenses.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title,amount,date,worker:document.getElementById('expenseWorker').value.trim(),created:Date.now()});
+ save();e.target.reset();document.getElementById('expenseDate').value=today();closeModal('expenseModal');toast('تم حفظ المصروف بنجاح');
+});
+document.getElementById('monthFilter').addEventListener('change',renderDays);
+document.getElementById('workerDate').addEventListener('change',renderWorkers);
+function exportBackup(){
+ const blob=new Blob([JSON.stringify({app:'EL DAHER',version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='EL-DAHER-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);toast('تم تجهيز النسخة الاحتياطية');
+}
+function importBackup(e){
+ const file=e.target.files[0];if(!file)return;const reader=new FileReader();
+ reader.onload=()=>{try{const obj=JSON.parse(reader.result),d=obj.data||obj;if(!Array.isArray(d.sales)||!Array.isArray(d.expenses))throw 0;
+  if(!confirm('استيراد النسخة هيستبدل البيانات الموجودة على الجهاز. متأكد؟'))return;
+  data={sales:d.sales,expenses:d.expenses,purchases:Array.isArray(d.purchases)?d.purchases:[]};save();toast('تم استرجاع البيانات بنجاح');
+ }catch(err){alert('الملف غير صالح أو مش نسخة احتياطية من الضاهر.')}e.target.value=''};
+ reader.readAsText(file);
+}
+function clearAll(){if(!confirm('متأكد إنك عايز تمسح كل المبيعات والمصروفات من الجهاز؟'))return;if(!confirm('تأكيد أخير: البيانات المحذوفة مش هترجع من غير نسخة احتياطية.'))return;data={sales:[],expenses:[],purchases:[]};save();toast('تم مسح البيانات')}
+document.getElementById('saleDate').value=today();document.getElementById('expenseDate').value=today();document.getElementById('workerDate').value=today();document.getElementById('monthFilter').value=today().slice(0,7);document.getElementById('purchaseDate').value=today();
+applyTheme();
+render();
+</script>
+</body>
+</html>
